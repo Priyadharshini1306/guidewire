@@ -1,0 +1,91 @@
+.risk-orb-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.risk-orb {
+  width: 220px;
+  height: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.risk-orb.pulse-active {
+  animation: orbPulse 3s infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% { 
+    filter: drop-shadow(0 0 20px var(--risk-color));
+  }
+  50% { 
+    filter: drop-shadow(0 0 40px var(--risk-color));
+  }
+}
+
+.risk-orb-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.risk-orb-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+.risk-score-value {
+  display: flex;
+  align-items: baseline;
+}
+
+.risk-score-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--risk-color, var(--text-primary));
+  line-height: 1;
+}
+
+.risk-score-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Metric pills */
+.metric-pills {
+  display: flex;
+  gap: 12px;
+}
+
+.metric-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+}
+
+.metric-icon {
+  font-size: 14px;
+}
+
+.metric-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,371 @@
+.wallet-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+/* Balance Hero */
+.balance-hero {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.balance-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  margin-bottom: 4px;
+}
+
+.balance-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.balance-month {
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.balance-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.balance-actions .btn {
+  flex: 1;
+}
+
+/* Pending Payout */
+.pending-payout {
+  background: rgba(34, 201, 122, 0.1);
+  border: 1px solid rgba(34, 201, 122, 0.2);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.payout-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 201, 122, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.payout-content {
+  position: relative;
+  z-index: 1;
+}
+
+.payout-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: #22C97A;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.payout-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.step {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.step.completed {
+  color: #22C97A;
+}
+
+.step.current {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.progress-dots {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: 50%;
+}
+
+.dot.completed {
+  background: #22C97A;
+}
+
+.dot.current {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Transaction Section */
+.transaction-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-inner);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.transaction-row:hover {
+  background: var(--bg-primary);
+}
+
+.transaction-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.transaction-icon.payout {
+  background: rgba(34, 201, 122, 0.15);
+  color: #22C97A;
+}
+
+.transaction-icon.premium {
+  background: rgba(255, 71, 87, 0.15);
+  color: #FF4757;
+}
+
+.transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.transaction-trigger {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.transaction-right {
+  text-align: right;
+}
+
+.transaction-amount {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.transaction-amount.payout {
+  color: #22C97A;
+}
+
+.transaction-amount.premium {
+  color: #FF4757;
+}
+
+.transaction-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.auto-triggered-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 9px;
+  background: rgba(91, 110, 247, 0.15);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+}
+
+/* Linked Account */
+.linked-account {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.account-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.edit-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Transaction Detail */
+.transaction-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.detail-icon.payout {
+  background: rgba(34, 201, 122, 0.15);
+  color: #22C97A;
+}
+
+.detail-icon.premium {
+  background: rgba(255, 71, 87, 0.15);
+  color: #FF4757;
+}
+
+.detail-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.detail-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.detail-trigger-info {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius-inner);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trigger-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.trigger-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.trigger-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.status-completed {
+  color: #22C97A;
+}

@@ -1,0 +1,56 @@
+.glow-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-card[onclick],
+.glow-card[style*="cursor"] {
+  cursor: pointer;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in srgb, var(--glow-color, var(--accent)) calc(var(--glow-intensity, 0.8) * 15%)),
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.glow-card:hover {
+  box-shadow: 
+    0 0 30px color-mix(in srgb, var(--glow-color, var(--accent)) calc(var(--glow-intensity, 0.8) * 25%)),
+    0 4px 12px rgba(0,0,0,0.4);
+}
+
+.glow-card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Risk level specific glows */
+.glow-card.glow-low {
+  box-shadow: 0 0 24px rgba(34,201,122,0.15), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.glow-card.glow-medium {
+  box-shadow: 0 0 28px rgba(245,166,35,0.18), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.glow-card.glow-high {
+  box-shadow: 0 0 32px rgba(255,71,87,0.20), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.glow-card.glow-critical {
+  box-shadow: 0 0 40px rgba(255,45,85,0.25), 0 2px 8px rgba(0,0,0,0.4);
+}

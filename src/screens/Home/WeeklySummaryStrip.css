@@ -1,0 +1,40 @@
+.weekly-summary {
+  margin-top: 24px;
+}
+
+.weekly-summary-scroll {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-chip {
+  min-width: 85px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.stat-chip:hover {
+  background: var(--bg-elevated);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

@@ -1,0 +1,19 @@
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-bg, rgba(91, 110, 247, 0.15));
+  border: 1px solid var(--toast-border, rgba(91, 110, 247, 0.3));
+  border-radius: var(--radius-btn);
+  padding: 12px 20px;
+  z-index: 1000;
+  max-width: calc(100% - 40px);
+}
+
+.toast-message {
+  color: var(--toast-color, #5B6EF7);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
